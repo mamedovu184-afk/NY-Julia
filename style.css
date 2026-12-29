@@ -1,0 +1,617 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: #080e19;
+  font-family: 'Rubik', sans-serif;
+  font-size: 48px;
+}
+
+.bg-parallax {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-layer {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.bg-1 {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.bg-2 {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.fog,
+.fog div {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fog::before,
+.fog::after,
+.fog div::before,
+.fog div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat-x;
+  opacity: 0.4;
+}
+
+.fog div::before,
+.fog div::after {
+  left: 100%;
+}
+
+.fog::before,
+.fog div::before {
+  background-image: url("assets/photo/background/fog-1.webp");
+  animation: fogmove 40s linear infinite;
+}
+
+.fog::after,
+.fog div::after {
+  background-image: url("assets/photo/background/fog-2.webp");
+  animation: fogmove 25s linear infinite;
+}
+
+@keyframes fogmove {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  z-index: 9999;
+  pointer-events: none !important;
+  user-select: none;
+}
+
+h1 {
+  font-family: 'Rubik', sans-serif;
+  font-size: 96px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 56px;
+  color: #ffffff;
+}
+
+p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #eef5fa;
+}
+
+.accent-text {
+  font-family: 'Montserrat', sans-serif;
+  color: #e03c3c;
+}
+
+.santa-hat {
+  position: relative;
+  display: inline-block;
+}
+
+.hat-icon {
+  position: absolute;
+  top: -0.44em;
+  left: -0.14em;
+  width: 0.85em;
+  height: 0.85em;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  top: 120px;
+  left: 7%;
+  width: fit-content;
+  max-width: 86vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+/* Экраны / страницы */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenIn 0.6s ease both;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.overlay-text {
+  margin: 0 0 20px 0;
+}
+
+/* Кнопки перехода (работают и для #btn, и для остальных .btn-next) */
+#btn,
+.btn-next {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  font-family: 'Rubik', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #ffffff;
+
+  padding: 20px 48px;
+  border: none;
+  border-radius: 100px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#btn::after,
+.btn-next::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #e03c3c;
+  border-radius: 100px;
+  z-index: -2;
+}
+
+#btn::before,
+.btn-next::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background-color: #a82020;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+#btn:hover,
+.btn-next:hover {
+  color: #ffffff;
+}
+
+#btn:hover::before,
+.btn-next:hover::before {
+  width: 100%;
+}
+
+.screen[data-screen="letter"] {
+  position: relative;
+}
+
+.screen-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.letter-screen {
+  width: 86vw;
+  max-width: 1300px;
+}
+
+.letter-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+}
+
+.letter-card {
+  padding: 40px;
+  border-radius: 24px;
+  background: rgba(112, 48, 135, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: left;
+  opacity: 0;
+}
+
+.letter-card h2 {
+  font-size: 46px;
+  margin-bottom: 16px;
+}
+
+.letter-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.letter-card .actions {
+  justify-content: flex-start;
+}
+
+.screen.active .letter-card {
+  animation: cardSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.photo-card {
+  background: #ffffff;
+  padding: 8px 8px 22px;
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.photo-card.p1 { --rot: -4deg; }
+.photo-card.p2 { --rot: 3deg; }
+.photo-card.p3 { --rot: -2deg; }
+.photo-card.p4 { --rot: 4deg; grid-column: 1 / 2; margin-left: 40%; margin-right: -40%; }
+.photo-card.p5 { --rot: -3deg; grid-column: 2 / 3; margin-left: 40%; margin-right: -40%; }
+
+.screen.active .photo-card {
+  animation: photoPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.screen.active .p1 { animation-delay: 0.2s; }
+.screen.active .p2 { animation-delay: 0.4s; }
+.screen.active .p3 { animation-delay: 0.6s; }
+.screen.active .p4 { animation-delay: 0.8s; }
+.screen.active .p5 { animation-delay: 1.0s; }
+
+@keyframes photoPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.85) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--rot));
+  }
+}
+
+.photo-card:hover {
+  z-index: 5;
+  transform: scale(1.08) rotate(0deg) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 900px) {
+  .letter-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .photo-card.p4,
+  .photo-card.p5 {
+    margin: 0;
+  }
+}
+
+.timer-block {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 92vw;
+}
+
+.countdown {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 0;
+  font-family: 'Rubik', sans-serif;
+  color: #fff;
+}
+
+.countdown div {
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.countdown span {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown small {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+h3 {
+  margin: 0 0 20px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 96px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+#btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.gift-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  width: 92vw;
+  max-width: 820px;
+}
+
+.steam-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(23, 29, 37, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: steamPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes steamPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Широкий баннер сверху (пропорции как hero-баннер в Steam) */
+.steam-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  overflow: hidden;
+}
+
+.steam-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.steam-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(23, 29, 37, 0.95) 0%, transparent 55%);
+}
+
+/* Нижняя панель с вертикальной обложкой и кнопкой */
+.steam-body {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  padding: 0 32px 28px;
+  margin-top: -72px; /* обложка слегка заходит на баннер, как в Steam */
+  z-index: 2;
+}
+
+/* Вертикальная обложка слева (соотношение 2:3 как постер в Steam) */
+.steam-cover {
+  flex-shrink: 0;
+  width: 150px;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.steam-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Правая часть: надпись и зелёная кнопка */
+.steam-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 4px;
+  text-align: left;
+}
+
+.steam-caption {
+  margin: 0;
+  font-family: 'Rubik', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+/* Зелёная кнопка «Играть» в фирменном градиенте Steam */
+.steam-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 42px;
+  border-radius: 6px;
+  border: none;
+  text-decoration: none;
+
+  font-family: 'Rubik', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffffff;
+
+  background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+  box-shadow: 0 8px 24px rgba(117, 176, 34, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.steam-play-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.steam-play-btn:hover {
+  filter: brightness(1.14);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(117, 176, 34, 0.6);
+}
+
+.steam-play-btn:active {
+  transform: translateY(0);
+}
+
+/* Адаптация под узкие экраны */
+@media (max-width: 640px) {
+  .steam-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: -56px;
+    padding: 0 20px 24px;
+    gap: 16px;
+  }
+
+  .steam-cover {
+    width: 120px;
+  }
+
+  .steam-info {
+    align-items: center;
+    text-align: center;
+  }
+
+  .steam-caption {
+    font-size: 20px;
+  }
+}

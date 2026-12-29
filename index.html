@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NY Gift For Ju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <main>
+    <section class="screen active" data-screen="home">
+      <div class="fog" aria-hidden="true"><div></div></div>
+      <div class="bg-parallax" aria-hidden="true">
+        <img class="bg-layer bg-1" data-speed="12" src="assets/photo/background/bg_1.png" alt="">
+        <img class="bg-layer bg-2" data-speed="28" src="assets/photo/background/bg_2.png" alt="">
+      </div>
+      <h1 class="overlay-text">
+        Привет <span class="accent-text"><span class="santa-hat">Д<svg class="hat-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d92b2b" d="M12 42 C14 18, 36 10, 52 24 C46 26, 44 34, 46 42 Z"/><circle fill="#ffffff" cx="54" cy="25" r="6"/><rect fill="#ffffff" x="8" y="38" width="42" height="10" rx="5"/></svg></span>жулька</span>
+      </h1>
+      <button id="btn" class="btn-next" type="button" data-go="letter">Нажми меня</button>
+    </section>
+
+    <section class="screen letter-screen" data-screen="letter">
+      <img class="screen-bg" src="assets/photo/background/bg_3.jpg" alt="" aria-hidden="true">
+      <div class="letter-layout">
+        <div class="letter-card">
+          <h2>С Новым годом!</h2>
+          <p>ПРИВЕЕЕЕТ ДЖУ!!! Если ты это видишь, то сейчас уже новый годик, где-то 31 дек. - 1 янв. наверное. Я очень долго ждал этого дня, так как для меня это какой-то не обычный день в котором сбываются мечты. Вот лично моя мечта это общаться с тобой ещё долгие годы. Ты для меня безумно сильно дорогой и близкий человек. Я тебя БЕЗУМНООООО ценю. За этот год произошло много плохого и также много хорошего, но самым большим подарком от этого года было встретить тебя. Не знаю что даже добавить так как я немного устаааал работая над этим сайтом, я на него потратил на данный момент где-то часа 3 чтобы просто сделать первый экран, я молчу ещё про фотки которые надо было нарисовать и тд, беееее, но я очень старался над подарком чтобы тебе было приятно. Я знаю что у тебя нету новогоднего настроения, но, прям боЛЬШОЙ НООООО. Я надеюсь я смогу тебе поднять хоть не новогоднее настроение, но просто настроение. Вот бы ещё писал бы внятно, цены бы не было… На последок, спасибо подруня что ты есть, ценю тебя очень сильно, я очень при очень рад что ты появилась в моей жизни и стала её частью. Теперь ты мой раб, мухехеххехехех :3 (текст хуйняяяяяя).</p>
+          <div class="actions">
+            <button class="btn-next" type="button" data-go="gifts">Дальше</button>
+          </div>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-card p1"><img src="assets/photo/memories/1.PNG" alt="Фото 1"></div>
+          <div class="photo-card p2"><img src="assets/photo/memories/2.PNG" alt="Фото 2"></div>
+          <div class="photo-card p3"><img src="assets/photo/memories/3.PNG" alt="Фото 3"></div>
+          <div class="photo-card p4"><img src="assets/photo/memories/4.PNG" alt="Фото 4"></div>
+          <div class="photo-card p5"><img src="assets/photo/memories/5.PNG" alt="Фото 5"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="gifts">
+      <div class="timer-block" id="timer-block">
+        <h3>Вернись через</h3>
+        <div id="countdown" class="countdown">
+          <div><span id="days">00</span><small>дн</small></div>
+          <div><span id="hours">00</span><small>ч</small></div>
+          <div><span id="minutes">00</span><small>мин</small></div>
+          <div><span id="seconds">00</span><small>сек</small></div>
+        </div>
+      </div>
+
+      <div class="gift-content" id="gift-content" hidden>
+        <div class="steam-card">
+          <div class="steam-banner">
+            <img src="assets/photo/gift/banner.jpg" alt="Баннер подарка">
+          </div>
+
+          <div class="steam-body">
+            <div class="steam-cover">
+              <img src="assets/photo/gift/cover.png" alt="Обложка подарка">
+            </div>
+
+            <div class="steam-info">
+              <p class="steam-caption">Вот мой основной подарок для тебя</p>
+              <button type="button" id="steam-play-btn" class="steam-play-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M8 5v14l11-7z"/>
+                </svg>
+                Играть
+              </button>
+            </div>
+          </div>
+
+          <div class="steam-notice" id="steam-notice" hidden>
+            <div class="steam-notice-text">
+              <strong>Подарок уже ждёт в Steam!</strong>
+              <span>Открой клиент Steam или нажми на колокольчик уведомлений в правом верхнем углу, чтобы принять игру.</span>
+            </div>
+            <a href="https://store.steampowered.com/account/ackgift" target="_blank" rel="noopener" class="steam-open-link">
+              Открыть Steam
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="assets/js/script-snow.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
